@@ -324,56 +324,56 @@ export default function AdminApplicationsClient({
             className={`admin-tab-btn ${activeTab === "all" ? "active" : ""}`}
             onClick={() => setActiveTab("all")}
           >
-            All Inquiries <span className="tab-count">{counts.all}</span>
+            All Inquiries <span className="tab-badge">{counts.all}</span>
           </button>
           <button
             type="button"
             className={`admin-tab-btn ${activeTab === "new" ? "active" : ""}`}
             onClick={() => setActiveTab("new")}
           >
-            New Inquiries <span className="tab-count coral">{counts.new}</span>
+            New Inquiries <span className={`tab-badge ${counts.new > 0 ? "coral" : ""}`}>{counts.new}</span>
           </button>
           <button
             type="button"
             className={`admin-tab-btn ${activeTab === "under_review" ? "active" : ""}`}
             onClick={() => setActiveTab("under_review")}
           >
-            Under Review <span className="tab-count">{counts.under_review}</span>
+            Under Review <span className="tab-badge">{counts.under_review}</span>
           </button>
           <button
             type="button"
             className={`admin-tab-btn ${activeTab === "interview" ? "active" : ""}`}
             onClick={() => setActiveTab("interview")}
           >
-            Interview <span className="tab-count">{counts.interview}</span>
+            Interview <span className="tab-badge">{counts.interview}</span>
           </button>
           <button
             type="button"
             className={`admin-tab-btn ${activeTab === "meet_and_greet" ? "active" : ""}`}
             onClick={() => setActiveTab("meet_and_greet")}
           >
-            Meet &amp; Greet <span className="tab-count">{counts.meet_and_greet}</span>
+            Meet &amp; Greet <span className="tab-badge">{counts.meet_and_greet}</span>
           </button>
           <button
             type="button"
             className={`admin-tab-btn ${activeTab === "approved" ? "active" : ""}`}
             onClick={() => setActiveTab("approved")}
           >
-            Approved <span className="tab-count green">{counts.approved}</span>
+            Approved <span className={`tab-badge ${counts.approved > 0 ? "green" : ""}`}>{counts.approved}</span>
           </button>
           <button
             type="button"
             className={`admin-tab-btn ${activeTab === "rejected" ? "active" : ""}`}
             onClick={() => setActiveTab("rejected")}
           >
-            Declined <span className="tab-count">{counts.rejected}</span>
+            Declined <span className="tab-badge">{counts.rejected}</span>
           </button>
           <button
             type="button"
             className={`admin-tab-btn ${activeTab === "completed" ? "active" : ""}`}
             onClick={() => setActiveTab("completed")}
           >
-            Completed 🏆 <span className="tab-count">{counts.completed}</span>
+            Completed 🏆 <span className="tab-badge">{counts.completed}</span>
           </button>
         </div>
       </div>

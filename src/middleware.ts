@@ -82,6 +82,21 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
+  // Forward verified admin identity to downstream Server Components to avoid duplicate Supabase roundtrips
+  if (user) {
+    request.headers.set("x-admin-id", user.id);
+    request.headers.set("x-admin-email", user.email || "admin@havenpaws.org");
+    const forwardResponse = NextResponse.next({
+      request: {
+        headers: request.headers,
+      },
+    });
+    response.cookies.getAll().forEach((cookie) => {
+      forwardResponse.cookies.set(cookie.name, cookie.value);
+    });
+    return forwardResponse;
+  }
+
   return response;
 }
 

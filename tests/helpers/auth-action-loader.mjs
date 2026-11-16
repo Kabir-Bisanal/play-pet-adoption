@@ -16,6 +16,12 @@ export async function loadAuthAction(projectDir = process.cwd(), mockSupabaseCli
     "const redirect = (path) => { const err = new Error('NEXT_REDIRECT: ' + path); err.digest = 'NEXT_REDIRECT;replace;' + path; throw err; };"
   );
 
+  // Mock headers from next/headers
+  code = code.replace(
+    /import\s*\{\s*headers\s*\}\s*from\s*["']next\/headers["'];?/,
+    "const headers = async () => new Map();"
+  );
+
   // Mock createServerSupabaseClient
   code = code.replace(
     /import\s*\{[^}]*createServerSupabaseClient[^}]*\}\s*from\s*["'][^"']+["'];?/,

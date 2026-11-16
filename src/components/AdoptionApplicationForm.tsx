@@ -149,10 +149,10 @@ export default function AdoptionApplicationForm({
       )}
 
       {/* SECTION 1: SELECTED COMPANION */}
-      <fieldset className="form-section">
-        <legend className="form-section-title">
+      <section className="form-section" aria-labelledby="section-1-heading">
+        <h3 className="form-section-title" id="section-1-heading">
           <span className="section-step">1</span> Selected Companion
-        </legend>
+        </h3>
         <p className="form-section-desc">
           Tell us which rescue pet caught your eye, or choose general consideration.
         </p>
@@ -196,13 +196,13 @@ export default function AdoptionApplicationForm({
             </div>
           </div>
         )}
-      </fieldset>
+      </section>
 
       {/* SECTION 2: APPLICANT CONTACT DETAILS */}
-      <fieldset className="form-section">
-        <legend className="form-section-title">
+      <section className="form-section" aria-labelledby="section-2-heading">
+        <h3 className="form-section-title" id="section-2-heading">
           <span className="section-step">2</span> Your Contact Information
-        </legend>
+        </h3>
         <p className="form-section-desc">
           We use this to contact you within 24 hours for your consultation.
         </p>
@@ -294,13 +294,13 @@ export default function AdoptionApplicationForm({
             )}
           </div>
         </div>
-      </fieldset>
+      </section>
 
       {/* SECTION 3: HOME & LIFESTYLE */}
-      <fieldset className="form-section">
-        <legend className="form-section-title">
+      <section className="form-section" aria-labelledby="section-3-heading">
+        <h3 className="form-section-title" id="section-3-heading">
           <span className="section-step">3</span> Home &amp; Daily Life
-        </legend>
+        </h3>
         <p className="form-section-desc">
           Helps our caretakers ensure the pet will thrive in your environment.
         </p>
@@ -418,13 +418,13 @@ export default function AdoptionApplicationForm({
             <span className="field-error-msg">{state.errors.message}</span>
           )}
         </div>
-      </fieldset>
+      </section>
 
       {/* SECTION 4: COMMITMENTS & PLEDGE */}
-      <fieldset className="form-section">
-        <legend className="form-section-title">
+      <section className="form-section" aria-labelledby="section-4-heading">
+        <h3 className="form-section-title" id="section-4-heading">
           <span className="section-step">4</span> Family Agreement &amp; Pledge
-        </legend>
+        </h3>
 
         <div className="form-checkbox-card">
           <label className="checkbox-label">
@@ -466,7 +466,7 @@ export default function AdoptionApplicationForm({
             <span className="field-error-msg">{state.errors.termsAccepted}</span>
           )}
         </div>
-      </fieldset>
+      </section>
 
       {/* SUBMISSION BUTTONS */}
       <div className="form-submit-row">

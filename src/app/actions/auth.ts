@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export interface AuthState {
@@ -84,6 +85,20 @@ export async function signOutAdmin(): Promise<void> {
 
 export async function getCurrentAdmin() {
   try {
+    // 1. Fast-path: Header forwarded by middleware (instant, 0ms latency)
+    try {
+      const headerList = await headers();
+      const forwardedEmail = headerList.get("x-admin-email");
+      const forwardedId = headerList.get("x-admin-id");
+      if (forwardedEmail && forwardedId) {
+        return {
+          id: forwardedId,
+          email: forwardedEmail,
+        };
+      }
+    } catch {}
+
+    // 2. Fallback to Supabase SSR verification
     const supabase = await createServerSupabaseClient();
     if (!supabase) return null;
 
