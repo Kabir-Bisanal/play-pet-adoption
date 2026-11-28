@@ -16,7 +16,7 @@ export default function ContactFormClient() {
   };
 
   const compiledWaUrl = buildWhatsAppUrl(
-    `Hi ${SITE_CONFIG.brandName} team,\nName: ${name || "Visitor"}\nPhone: ${phone || "N/A"}\nEnquiry: ${message || "Looking to know more about adopting a pet."}`
+    `Hi ${SITE_CONFIG.brandName} team,\nName: ${name || "Visitor"}\nPhone: ${phone || "N/A"}${email ? `\nEmail: ${email}` : ""}\nEnquiry: ${message || "Looking to know more about adopting a pet."}`
   );
 
   return (

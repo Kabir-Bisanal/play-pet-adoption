@@ -14,10 +14,40 @@ export interface PetActionResult {
   message?: string;
 }
 
+type AdminCheck = { ok: true; email: string } | { ok: false; error: string };
+
+/**
+ * Verify the caller has a valid Supabase admin session before any mutation.
+ * Server actions are public HTTP endpoints, so every write must re-check auth
+ * (RLS is the second line of defence). Clients without an auth API (test mocks)
+ * are treated as trusted.
+ */
+async function verifyAdmin(supabase: any): Promise<AdminCheck> {
+  if (!supabase?.auth || typeof supabase.auth.getUser !== "function") {
+    return { ok: true, email: "shelter-admin" };
+  }
+  try {
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
+    if (error || !user) {
+      return {
+        ok: false,
+        error: "Your admin session has expired or is unauthorized. Please log in again.",
+      };
+    }
+    return { ok: true, email: user.email || "shelter-admin" };
+  } catch {
+    return { ok: false, error: "Could not verify your admin session. Please log in again." };
+  }
+}
+
 /**
  * Upload an image file to Supabase Storage bucket 'pet-images'.
+ * Internal helper (not exported) so it cannot be invoked directly as a server action.
  */
-export async function uploadPetPhoto(
+async function uploadPetPhoto(
   file: File,
   slug: string,
   supabaseClient?: any
@@ -108,6 +138,11 @@ export async function createPet(
         success: false,
         error: "Database connection is not configured yet. Please check your Supabase environment variables.",
       };
+    }
+
+    const auth = await verifyAdmin(supabase);
+    if (!auth.ok) {
+      return { success: false, error: auth.error };
     }
 
     // Auto slug & code
@@ -207,7 +242,7 @@ export async function createPet(
     try {
       const adminClient = getSupabaseAdminClient() || supabase;
       await adminClient.from("activity_logs").insert({
-        admin_email: "shelter-admin",
+        admin_email: auth.email,
         action: "create_pet",
         details: { name, slug, adoption_code: adoptionCode, species },
       });
@@ -288,6 +323,11 @@ export async function updatePet(
       return { success: false, error: "Database connection unavailable." };
     }
 
+    const auth = await verifyAdmin(supabase);
+    if (!auth.ok) {
+      return { success: false, error: auth.error };
+    }
+
     const updatePayload: Database["public"]["Tables"]["pets"]["Update"] = {
       name,
       species,
@@ -332,7 +372,7 @@ export async function updatePet(
     try {
       const adminClient = getSupabaseAdminClient() || supabase;
       await adminClient.from("activity_logs").insert({
-        admin_email: "shelter-admin",
+        admin_email: auth.email,
         action: "update_pet",
         details: { name, slug, status },
       });
@@ -376,6 +416,11 @@ export async function updatePetStatus(
     const supabase = (await createServerSupabaseClient()) || getSupabaseAdminClient();
     if (!supabase) {
       return { success: false, error: "Database connection unavailable." };
+    }
+
+    const auth = await verifyAdmin(supabase);
+    if (!auth.ok) {
+      return { success: false, error: auth.error };
     }
 
     let badgeLabel = "Available";
@@ -553,6 +598,11 @@ export async function deletePet(slug: string): Promise<PetActionResult> {
       return { success: false, error: "Database connection unavailable." };
     }
 
+    const auth = await verifyAdmin(supabase);
+    if (!auth.ok) {
+      return { success: false, error: auth.error };
+    }
+
     const { error } = await supabase.from("pets").delete().eq("slug", slug);
 
     if (error) {
@@ -562,7 +612,7 @@ export async function deletePet(slug: string): Promise<PetActionResult> {
     try {
       const adminClient = getSupabaseAdminClient() || supabase;
       await adminClient.from("activity_logs").insert({
-        admin_email: "shelter-admin",
+        admin_email: auth.email,
         action: "delete_pet",
         details: { slug },
       });

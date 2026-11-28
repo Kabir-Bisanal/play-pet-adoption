@@ -151,7 +151,14 @@ export async function submitAdoptionApplication(
       });
 
       if (dbError) {
-        console.warn("Notice: Supabase insert error, falling back gracefully:", dbError.message);
+        // Don't pretend it worked: the shelter would never see this application.
+        console.error("Adoption application insert failed:", dbError.message);
+        return {
+          success: false,
+          values,
+          errorMessage:
+            "We couldn't save your application right now. Please try again in a moment, or message us on WhatsApp so we don't miss you.",
+        };
       } else {
         // Log to activity_logs via admin client if service role key is configured
         try {
@@ -185,14 +192,11 @@ export async function submitAdoptionApplication(
     };
   } catch (error) {
     console.error("Application submission exception:", error);
-    // Still return success with referenceCode so user doesn't hit a wall
     return {
-      success: true,
-      referenceCode,
-      petName,
-      petCode,
-      applicantName,
-      applicantPhone,
+      success: false,
+      values,
+      errorMessage:
+        "Something went wrong while sending your application. Please try again, or reach us on WhatsApp.",
     };
   }
 }

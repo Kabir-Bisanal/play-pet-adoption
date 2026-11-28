@@ -14,8 +14,12 @@ export const metadata: Metadata = {
     "Submit your online adoption application to welcome a rescued dog, puppy, cat, or kitten from Haven Paws into your forever home.",
 };
 
+// Refresh listings from Supabase every 5 minutes (admin edits revalidate instantly).
+export const revalidate = 300;
+
 export default async function ApplyPage() {
-  const pets = await getPets();
+  // Already-adopted companions can't be applied for, so keep them out of the dropdown.
+  const pets = (await getPets()).filter((pet) => pet.status !== "adopted");
 
   return (
     <div className="apply-page-wrapper">

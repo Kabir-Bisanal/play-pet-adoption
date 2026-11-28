@@ -15,6 +15,12 @@ const NAV_ITEMS = [
   { href: "/contact", label: "Contact" },
 ];
 
+function isActivePath(pathname: string | null, href: string): boolean {
+  if (!pathname) return false;
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export default function Header() {
   const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
@@ -81,7 +87,8 @@ export default function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={pathname === item.href ? "active" : ""}
+                  className={isActivePath(pathname, item.href) ? "active" : ""}
+                aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
                 >
                   {item.label}
                 </Link>
@@ -117,7 +124,8 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={pathname === item.href ? "active" : ""}
+                className={isActivePath(pathname, item.href) ? "active" : ""}
+                aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}

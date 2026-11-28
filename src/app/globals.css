@@ -736,6 +736,22 @@ img {
   gap: 6px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
+.badge-status.pending {
+  color: #8A5A00;
+}
+.badge-status.pending .status-dot {
+  background: var(--accent-amber, #F2A93B);
+}
+.badge-status.adopted {
+  color: #A9472F;
+}
+.badge-status.adopted .status-dot {
+  background: var(--accent-coral, #D9654B);
+}
+.pet-image-wrap[role="button"]:focus-visible {
+  outline: 3px solid var(--brand-forest);
+  outline-offset: 2px;
+}
 .badge-species {
   position: absolute;
   top: 14px;

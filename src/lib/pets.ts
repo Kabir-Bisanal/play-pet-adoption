@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { PetProfile, SAMPLE_PETS, getPetByIdOrCode } from "@/data/pets";
 import { SAMPLE_SUCCESS_STORIES, SuccessStory } from "@/data/content";
 import { getSupabaseServerClient } from "./supabase/server";
@@ -39,6 +40,7 @@ export function mapDbPetToProfile(row: PetRow): PetProfile {
       `Hi Haven Paws team, I fell in love with ${row.name} (${row.adoption_code}) on your adoption website! Can we schedule a visit to meet them?`,
     isSpecialNeeds: row.is_special_needs,
     isSenior: row.is_senior,
+    status: row.status,
   };
 }
 
@@ -60,7 +62,7 @@ export function mapDbStoryToSuccessStory(row: StoryRow): SuccessStory {
  * Fetches all active pets from Supabase, falling back seamlessly
  * to SAMPLE_PETS when Supabase credentials are unset or the query fails.
  */
-export async function getPets(): Promise<PetProfile[]> {
+export const getPets = cache(async function getPets(): Promise<PetProfile[]> {
   try {
     const supabase = getSupabaseServerClient();
     if (!supabase) {
@@ -82,7 +84,7 @@ export async function getPets(): Promise<PetProfile[]> {
     console.warn("Notice: Falling back to SAMPLE_PETS due to DB error:", err);
     return SAMPLE_PETS;
   }
-}
+});
 
 /**
  * Fetches all pets for the Admin management console (including drafts and archived).
@@ -118,7 +120,9 @@ export async function getAllPetsForAdmin(): Promise<AdminPetItem[]> {
  * Fetches a single pet by slug or code from Supabase, falling back
  * to local sample dataset.
  */
-export async function getPetById(idOrCode: string): Promise<PetProfile | undefined> {
+export const getPetById = cache(async function getPetById(
+  idOrCode: string
+): Promise<PetProfile | undefined> {
   const clean = (idOrCode || "").trim().toLowerCase();
   if (!clean) return undefined;
 
@@ -156,7 +160,7 @@ export async function getPetById(idOrCode: string): Promise<PetProfile | undefin
     console.warn("Notice: Falling back to local pet lookup:", err);
     return getPetByIdOrCode(idOrCode);
   }
-}
+});
 
 /**
  * Fetches all success stories from Supabase adoption_records,

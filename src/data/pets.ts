@@ -25,6 +25,8 @@ export interface PetProfile {
   whatsappMessage: string;
   isSpecialNeeds?: boolean;
   isSenior?: boolean;
+  /** Listing status from the database. Undefined for local sample data (treated as available). */
+  status?: "available" | "pending" | "adopted" | "draft" | "archived";
 }
 
 export const SAMPLE_PETS: PetProfile[] = [

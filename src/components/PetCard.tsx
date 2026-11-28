@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PetProfile } from "@/data/pets";
+import { getPetBadgeLabel, getPetStatusBadge } from "@/lib/pet-display";
 import { buildWhatsAppUrl } from "@/config/site";
 
 interface PetCardProps {
@@ -17,19 +18,30 @@ export default function PetCard({ pet, onViewProfile, priority = false }: PetCar
       : pet.species === "other"
       ? "badge-species other"
       : "badge-species";
+  const statusBadge = getPetStatusBadge(pet.status);
+  const isInteractive = Boolean(onViewProfile);
 
   return (
     <div className="pet-card" data-species={pet.species}>
       <div
         className="pet-image-wrap"
         onClick={() => onViewProfile?.(pet)}
-        style={{ cursor: onViewProfile ? "pointer" : "default" }}
+        onKeyDown={(e) => {
+          if (isInteractive && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            onViewProfile?.(pet);
+          }
+        }}
+        role={isInteractive ? "button" : undefined}
+        tabIndex={isInteractive ? 0 : undefined}
+        aria-label={isInteractive ? `Quick view ${pet.name}` : undefined}
+        style={{ cursor: isInteractive ? "pointer" : "default" }}
       >
-        <span className="badge-status">
-          <span className="status-dot" /> Available
+        <span className={`badge-status${statusBadge.modifier}`}>
+          <span className="status-dot" /> {statusBadge.label}
         </span>
         <span className={speciesClass}>
-          {pet.badgeLabel}
+          {getPetBadgeLabel({ badgeLabel: pet.badgeLabel, species: pet.species })}
         </span>
         <img
           src={pet.image}

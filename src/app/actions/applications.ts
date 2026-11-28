@@ -285,8 +285,15 @@ export async function saveApplicationNotes(
       try {
         const {
           data: { user },
+          error: authErr,
         } = await supabase.auth.getUser();
-        if (user?.email) adminEmail = user.email;
+        if (authErr || !user) {
+          return {
+            success: false,
+            error: "Your session has expired. Please log in again.",
+          };
+        }
+        if (user.email) adminEmail = user.email;
       } catch {}
     }
 

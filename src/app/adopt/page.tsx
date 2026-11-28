@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     "Browse rescued dogs, puppies, cats, and kittens available for adoption in North Bangalore.",
 };
 
+// Refresh listings from Supabase every 5 minutes (admin edits revalidate instantly).
+export const revalidate = 300;
+
 export default async function AdoptPage() {
   const pets = await getPets();
 

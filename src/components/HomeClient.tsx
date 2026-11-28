@@ -120,7 +120,7 @@ export default function HomeClient({ initialPets, initialStories }: HomeClientPr
                 aria-selected={filter === "all"}
                 onClick={() => setFilter("all")}
               >
-                All Pets ({SAMPLE_PETS.length})
+                All Pets ({pets.length})
               </button>
               <button
                 type="button"

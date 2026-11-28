@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SAMPLE_PETS, PetProfile } from "@/data/pets";
-import { getPetById } from "@/lib/pets";
+import { SAMPLE_PETS } from "@/data/pets";
+import { getPetById, getPets } from "@/lib/pets";
 import { SITE_CONFIG } from "@/config/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -14,30 +14,20 @@ interface PageProps {
 }
 
 /**
- * Normalizes input param and finds matching pet by ID slug or adoption code.
- */
-function getPetByIdOrCode(paramId: string): PetProfile | undefined {
-  if (!paramId) return undefined;
-  const decoded = decodeURIComponent(paramId).trim().toLowerCase();
-  const cleanCode = decoded.replace(/^#/, "");
-
-  return SAMPLE_PETS.find((pet) => {
-    const idMatch = pet.id.toLowerCase() === decoded;
-    const rawCodeMatch = pet.adoptionCode.toLowerCase() === decoded;
-    const cleanCodeMatch =
-      pet.adoptionCode.toLowerCase().replace(/^#/, "") === cleanCode;
-    return idMatch || rawCodeMatch || cleanCodeMatch;
-  });
-}
-
-/**
  * Next.js 15 App Router static param generation for all companions.
  */
 export async function generateStaticParams() {
-  return SAMPLE_PETS.map((pet) => ({
-    id: pet.id,
-  }));
+  // Prerender the sample companions plus every live Supabase listing.
+  const sampleParams = SAMPLE_PETS.map((pet) => ({ id: pet.id }));
+  const seen = new Set(sampleParams.map((p) => p.id));
+  const liveParams = (await getPets())
+    .filter((pet) => !seen.has(pet.id))
+    .map((pet) => ({ id: pet.id }));
+  return [...sampleParams, ...liveParams];
 }
+
+// Re-check Supabase periodically so edits made outside the admin panel still appear.
+export const revalidate = 300;
 
 /**
  * Dynamic metadata generation with OpenGraph and Twitter card support.
@@ -46,7 +36,7 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const pet = (await getPetById(id)) || getPetByIdOrCode(id);
+  const pet = await getPetById(id);
 
   if (!pet) {
     return {
@@ -88,7 +78,7 @@ export async function generateMetadata({
  */
 export default async function PetProfilePage({ params }: PageProps) {
   const { id } = await params;
-  const pet = (await getPetById(id)) || getPetByIdOrCode(id);
+  const pet = await getPetById(id);
 
   if (!pet) {
     notFound();

@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import Link from "next/link";
 import { PetProfile } from "@/data/pets";
+import { getPetBadgeLabel, getPetStatusBadge } from "@/lib/pet-display";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/config/site";
 
 export interface PetProfileClientProps {
@@ -18,6 +19,8 @@ export default function PetProfileClient({ pet }: PetProfileClientProps) {
 
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
   const [copied, setCopied] = useState<boolean>(false);
+
+  const statusBadge = getPetStatusBadge(pet.status);
 
   // Active hero image guard
   const activeImage = galleryImages[selectedIdx] || pet.image;
@@ -97,8 +100,8 @@ export default function PetProfileClient({ pet }: PetProfileClientProps) {
             <div className="profile-hero-wrap">
               {/* Overlay Badges */}
               <div className="profile-hero-badges">
-                <span className="badge-status">
-                  <span className="status-dot" /> Available
+                <span className={`badge-status${statusBadge.modifier}`}>
+                  <span className="status-dot" /> {statusBadge.label}
                 </span>
                 <span
                   className={`badge-species${
@@ -109,7 +112,7 @@ export default function PetProfileClient({ pet }: PetProfileClientProps) {
                       : ""
                   }`}
                 >
-                  {pet.badgeLabel}
+                  {getPetBadgeLabel(pet)}
                 </span>
               </div>
 

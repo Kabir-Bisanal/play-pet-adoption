@@ -13,6 +13,10 @@ function hasSupabaseAuthCookie(request: NextRequest): boolean {
 }
 
 export async function middleware(request: NextRequest) {
+  // Never trust identity headers supplied by the client; only this middleware may set them.
+  request.headers.delete("x-admin-id");
+  request.headers.delete("x-admin-email");
+
   let response = NextResponse.next({
     request: {
       headers: request.headers,
@@ -91,8 +95,9 @@ export async function middleware(request: NextRequest) {
         headers: request.headers,
       },
     });
+    // Preserve refreshed session cookies with their original options (httpOnly, maxAge, path...)
     response.cookies.getAll().forEach((cookie) => {
-      forwardResponse.cookies.set(cookie.name, cookie.value);
+      forwardResponse.cookies.set(cookie);
     });
     return forwardResponse;
   }

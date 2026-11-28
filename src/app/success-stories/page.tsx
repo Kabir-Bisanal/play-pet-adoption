@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     "Happy endings and adopter stories from families across Bangalore who gave our rescues a forever home.",
 };
 
+// Refresh listings from Supabase every 5 minutes (admin edits revalidate instantly).
+export const revalidate = 300;
+
 export default async function SuccessStoriesPage() {
   const stories = await getSuccessStories();
 
@@ -41,6 +44,8 @@ export default async function SuccessStoriesPage() {
                   <img
                     src={story.image}
                     alt={`${story.petName} adopted by ${story.adopterNames}`}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="story-body">
