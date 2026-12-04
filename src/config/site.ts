@@ -4,8 +4,10 @@
  * contact numbers, or placeholder email across the entire website.
  */
 export const SITE_CONFIG = {
-  brandName: "Haven Paws",
-  brandTagline: "Adopt. Love. Belong.",
+  brandName: "Adopet",
+  brandTagline: "Find your forever friend.",
+  logoMark: "/brand/adopet-mark.png",
+  logoFull: "/brand/adopet-logo.png",
   brandSubtitle: "Animal Rescue & Adoption",
   regionLabel: "North Bangalore (Rajanukunte)",
   fullAddress: "Rajanukunte / Devanahalli, North Bangalore",

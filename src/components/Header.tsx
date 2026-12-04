@@ -74,8 +74,15 @@ export default function Header() {
 
       <div className="nav-bar">
         <div className="container nav-inner">
-          <Link href="/" className="logo-block">
-            <div className="logo-badge">🐾</div>
+          <Link href="/" className="logo-block" aria-label={`${SITE_CONFIG.brandName} home`}>
+            <img
+              src={SITE_CONFIG.logoMark}
+              alt=""
+              className="logo-mark"
+              width={76}
+              height={45}
+              decoding="async"
+            />
             <div className="logo-text">
               <h1>{SITE_CONFIG.brandName}</h1>
               <span>{SITE_CONFIG.brandTagline}</span>

@@ -54,7 +54,15 @@ export default function AdminHeader({
       <div className="container admin-header-inner">
         <div className="admin-header-brand">
           <Link href="/admin" className="admin-brand-link" prefetch={true}>
-            <span className="admin-brand-badge">🐾 ADMIN</span>
+            <img
+              src={SITE_CONFIG.logoMark}
+              alt=""
+              className="admin-brand-mark"
+              width={46}
+              height={27}
+              decoding="async"
+            />
+            <span className="admin-brand-badge">ADMIN</span>
             <span className="admin-brand-name">{SITE_CONFIG.brandName}</span>
           </Link>
           <span className="admin-env-pill">One Org • Single Admin</span>

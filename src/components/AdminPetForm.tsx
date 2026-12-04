@@ -457,7 +457,7 @@ export default function AdminPetForm({ mode, initialData }: AdminPetFormProps) {
               name="story"
               rows={5}
               defaultValue={initialData?.story || ""}
-              placeholder="e.g. Found wandering near Yelahanka lake, this sweet girl was shivering and shy. Within days at Haven Paws, she transformed into an affectionate cuddler who loves resting her chin on your knee. She is gentle around other dogs and loves warm sunny spots."
+              placeholder="e.g. Found wandering near Yelahanka lake, this sweet girl was shivering and shy. Within days at Adopet, she transformed into an affectionate cuddler who loves resting her chin on your knee. She is gentle around other dogs and loves warm sunny spots."
               className="form-textarea"
               required
             />

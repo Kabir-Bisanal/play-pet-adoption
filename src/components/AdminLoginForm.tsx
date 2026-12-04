@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { signInAdmin, AuthState } from "@/app/actions/auth";
+import { SITE_CONFIG } from "@/config/site";
 
 export default function AdminLoginForm() {
   const [state, formAction, isPending] = useActionState<AuthState, FormData>(
@@ -13,9 +14,14 @@ export default function AdminLoginForm() {
   return (
     <div className="admin-login-card">
       <div className="admin-login-header">
-        <div className="admin-lock-icon" aria-hidden="true">
-          🔐
-        </div>
+        <img
+          src={SITE_CONFIG.logoFull}
+          alt={`${SITE_CONFIG.brandName} — ${SITE_CONFIG.brandTagline}`}
+          className="admin-login-logo"
+          width={160}
+          height={161}
+          decoding="async"
+        />
         <span className="admin-badge-tag">Rescue Operations</span>
         <h1 className="admin-login-title">Admin Portal</h1>
         <p className="admin-login-subtitle">
@@ -40,7 +46,7 @@ export default function AdminLoginForm() {
             id="email"
             name="email"
             defaultValue={state.email || ""}
-            placeholder="e.g. admin@havenpaws.org"
+            placeholder="e.g. admin@example.com"
             className="form-input"
             autoComplete="username"
             required
@@ -74,7 +80,7 @@ export default function AdminLoginForm() {
             </>
           ) : (
             <>
-              <span>🐾</span> Sign In to Admin Portal
+              Sign In to Admin Portal
             </>
           )}
         </button>

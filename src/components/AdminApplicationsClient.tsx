@@ -171,7 +171,7 @@ export default function AdminApplicationsClient({
   const getWhatsAppUrl = (app: AdoptionApplicationRecord) => {
     const cleanPhone = getCleanPhone(app.applicant_phone);
     const msg = encodeURIComponent(
-      `Hi ${app.applicant_name}, this is Haven Paws regarding your adoption application for ${app.pet_name} (${app.pet_code}). We would love to talk about the next steps!`
+      `Hi ${app.applicant_name}, this is Adopet regarding your adoption application for ${app.pet_name} (${app.pet_code}). We would love to talk about the next steps!`
     );
     return `https://wa.me/${cleanPhone}?text=${msg}`;
   };
@@ -483,7 +483,7 @@ export default function AdminApplicationsClient({
                     📞 Call
                   </a>
                   <a
-                    href={`mailto:${app.applicant_email}?subject=Haven%20Paws%20Adoption%20Application%20for%20${encodeURIComponent(
+                    href={`mailto:${app.applicant_email}?subject=Adopet%20Adoption%20Application%20for%20${encodeURIComponent(
                       app.pet_name
                     )}`}
                     className="btn-shortcut email"

@@ -11,7 +11,7 @@ import AdoptionApplicationForm from "@/components/AdoptionApplicationForm";
 export const metadata: Metadata = {
   title: `Apply to Adopt — ${SITE_CONFIG.brandName}`,
   description:
-    "Submit your online adoption application to welcome a rescued dog, puppy, cat, or kitten from Haven Paws into your forever home.",
+    "Submit your online adoption application to welcome a rescued dog, puppy, cat, or kitten from Adopet into your forever home.",
 };
 
 // Refresh listings from Supabase every 5 minutes (admin edits revalidate instantly).
@@ -57,7 +57,7 @@ export default async function ApplyPage() {
           {/* Page Hero Header */}
           <div className="apply-hero-header">
             <span className="apply-eyebrow">Adoption Application</span>
-            <h1 className="apply-title">Give a Haven Paws Rescue a Forever Home</h1>
+            <h1 className="apply-title">Give a Adopet Rescue a Forever Home</h1>
             <p className="apply-subtitle">
               Takes about 3 minutes to complete. Our North Bangalore caretakers review
               every application within 24 hours to ensure a joyful, safe, lifelong match.

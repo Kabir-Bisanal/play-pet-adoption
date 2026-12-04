@@ -37,7 +37,7 @@ export function mapDbPetToProfile(row: PetRow): PetProfile {
     story: row.story,
     whatsappMessage:
       row.whatsapp_message ||
-      `Hi Haven Paws team, I fell in love with ${row.name} (${row.adoption_code}) on your adoption website! Can we schedule a visit to meet them?`,
+      `Hi Adopet team, I fell in love with ${row.name} (${row.adoption_code}) on your adoption website! Can we schedule a visit to meet them?`,
     isSpecialNeeds: row.is_special_needs,
     isSenior: row.is_senior,
     status: row.status,

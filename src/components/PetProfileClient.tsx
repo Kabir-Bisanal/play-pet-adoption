@@ -68,7 +68,7 @@ export default function PetProfileClient({ pet }: PetProfileClientProps) {
 
   const quickStepsCard = (extraClass: string) => (
     <div className={`profile-quick-steps ${extraClass}`}>
-      <h4 className="quick-steps-title">🐾 Haven Paws Adoption Journey</h4>
+      <h4 className="quick-steps-title">🐾 Adopet Adoption Journey</h4>
       <ol className="quick-steps-list">
         <li>
           <strong>1. WhatsApp Chat:</strong> Send inquiry with code{" "}

@@ -195,7 +195,7 @@ export async function createPet(
       badgeLabel = "Draft";
     }
 
-    const whatsappMessage = `Hi Haven Paws team, I fell in love with ${name} (${adoptionCode}) on your adoption website! Can we schedule a visit to meet them?`;
+    const whatsappMessage = `Hi Adopet team, I fell in love with ${name} (${adoptionCode}) on your adoption website! Can we schedule a visit to meet them?`;
 
     const { error: insertError } = await supabase.from("pets").insert({
       slug,
@@ -217,14 +217,14 @@ export async function createPet(
       dewormed_status: dewormedStatus,
       sterilisation_status: sterilisationStatus,
       medical_history: [
-        `Initial rescue health assessment completed at Haven Paws`,
+        `Initial rescue health assessment completed at Adopet`,
         `Vaccination status: ${vaccinationStatus}`,
         `Deworming status: ${dewormedStatus}`,
       ],
       adoption_requirements: [
         `Loving home committed to positive reinforcement and regular veterinary care`,
         `Safe, secure home environment in Bangalore with adequate exercise`,
-        `Adopter must complete the Haven Paws adoption agreement`,
+        `Adopter must complete the Adopet adoption agreement`,
       ],
       story,
       whatsapp_message: whatsappMessage,
@@ -258,7 +258,7 @@ export async function createPet(
       slug,
       adoptionCode,
       name,
-      message: `${name} (${adoptionCode}) has been successfully added to Haven Paws!`,
+      message: `${name} (${adoptionCode}) has been successfully added to Adopet!`,
     };
   } catch (err: any) {
     console.error("createPet exception:", err);

@@ -1,5 +1,5 @@
 -- ==============================================================================
--- Haven Paws Adoption Platform — Supabase Production Database Schema & Seed
+-- Adopet Adoption Platform — Supabase Production Database Schema & Seed
 -- ==============================================================================
 
 -- 1. Enable Required Extensions
@@ -226,7 +226,7 @@ INSERT INTO pets (
         'Adoption contract and pre-adoption home safety review'
     ],
     'Kaju is an affectionate, golden-fawn sweetheart who loves lap snuggles. He has a habit of poking his little tongue out when relaxed and gets along wonderfully with kids and other pets.',
-    'Hi Haven Paws team, I fell in love with Kaju (#D01, the golden puppy) on your adoption website! Can we schedule a visit to meet him?',
+    'Hi Adopet team, I fell in love with Kaju (#D01, the golden puppy) on your adoption website! Can we schedule a visit to meet him?',
     false,
     false,
     'available'
@@ -265,7 +265,7 @@ INSERT INTO pets (
         'Willingness to stay in touch with our adoption welfare coordinator'
     ],
     'Daisy is a thoughtful, observant little girl who loves gentle affection. She is calm, curious about birds in the garden, and bonds deeply with anyone who speaks softly to her.',
-    'Hi Haven Paws team, I saw Daisy (#D02) on the website and would love to know more about adopting her!',
+    'Hi Adopet team, I saw Daisy (#D02) on the website and would love to know more about adopting her!',
     false,
     false,
     'available'
@@ -301,10 +301,10 @@ INSERT INTO pets (
         'Firm indoor-only pet home policy with fenced outdoor areas',
         'Adherence to puppy vaccination protocol (Rabies and boosters at 16 weeks)',
         'Mandatory sterilisation contract at 6 months',
-        'Signed adoption pledge with Haven Paws'
+        'Signed adoption pledge with Adopet'
     ],
     'Simba has the brave heart of a tiny lion! He bounds across our open lawns chasing leaves and is always the first to greet our morning caretakers with enthusiastic tail wags.',
-    'Hi Haven Paws team, Simba (#D03) looks so playful and adorable! Can I meet him this weekend?',
+    'Hi Adopet team, Simba (#D03) looks so playful and adorable! Can I meet him this weekend?',
     false,
     false,
     'available'
@@ -340,10 +340,10 @@ INSERT INTO pets (
         'Secure apartment or house with netted windows or high boundary walls',
         'Willingness to guide him through gentle puppyhood socialization',
         'Agreement for mandatory sterilisation at 6 months',
-        'Pre-adoption house check and Haven Paws agreement'
+        'Pre-adoption house check and Adopet agreement'
     ],
     'Shadow is our quietest sibling. While his brothers romp around, Shadow happily settles beside your feet, resting his chin on your sneakers. He is fiercely loyal and very sweet.',
-    'Hi Haven Paws team, I would love to give Shadow (#D04) a forever home! How can we proceed?',
+    'Hi Adopet team, I would love to give Shadow (#D04) a forever home! How can we proceed?',
     false,
     false,
     'available'
@@ -379,10 +379,10 @@ INSERT INTO pets (
         'Home with dedicated human presence or predictable work-from-home schedule',
         'Booster vaccination and rabies schedule adherence',
         'Mandatory neutering pledge at 6 months',
-        'Adoption agreement with Haven Paws welfare oversight'
+        'Adoption agreement with Adopet welfare oversight'
     ],
     'Milo is an intelligent, expressive puppy who learns household routines fast. He has already figured out how to sit politely when a treat is in sight and loves curling up with fellow pups.',
-    'Hi Haven Paws team, Milo (#D05) caught my eye! When can I come over for a meet-and-greet?',
+    'Hi Adopet team, Milo (#D05) caught my eye! When can I come over for a meet-and-greet?',
     false,
     false,
     'available'
@@ -418,10 +418,10 @@ INSERT INTO pets (
         'Mandatory window netting and balcony safety mesh in apartment or villa',
         'Tricat booster vaccination at 16 weeks + Annual Rabies',
         'Sterilisation agreement at 6 months through our recommended feline vet',
-        'Adoption contract with Haven Paws'
+        'Adoption contract with Adopet'
     ],
     'Amber is a radiant little kitten with a nonstop purr. She loves chasing sunbeams across the floor and will softly headbutt your hands whenever she wants cuddles.',
-    'Hi Haven Paws team, I am interested in adopting Amber (#C01)! Our apartment is balcony-netted and cat-ready.',
+    'Hi Adopet team, I am interested in adopting Amber (#C01)! Our apartment is balcony-netted and cat-ready.',
     false,
     false,
     'available'
@@ -457,10 +457,10 @@ INSERT INTO pets (
         'Ground floor access or elevator-equipped building (to avoid multiple steep stairs)',
         'Committed guardian who values the wisdom and peace of a senior rescue',
         'Commitment to continuous joint supplements and annual senior health checkups',
-        'Adoption pledge with Haven Paws lifetime welfare support'
+        'Adoption pledge with Adopet lifetime welfare support'
     ],
     'Rocky is a dignified, serene gentleman who has spent years being a loyal guardian. He asks for very little: a soft rug, a predictable 20-minute morning stroll, and quiet companionship by your side.',
-    'Hi Haven Paws team, I have a deep spot for senior dogs and would love to give Rocky (#D06) a peaceful forever home.',
+    'Hi Adopet team, I have a deep spot for senior dogs and would love to give Rocky (#D06) a peaceful forever home.',
     false,
     true,
     'available'
@@ -496,10 +496,10 @@ INSERT INTO pets (
         'Window mesh and balcony netting mandatory prior to adoption visit',
         'Low-entry litter box for effortless access without high jumping',
         'Adopter who understands and celebrates special-needs companions',
-        'Lifetime adoption check-ins with Haven Paws feline team'
+        'Lifetime adoption check-ins with Adopet feline team'
     ],
     'Cleo is living proof that resilience comes in small furry packages. Despite an early accident, she runs, climbs onto sofa cushions, and purrs like a tiny motorboat. She is deeply affectionate and will steal your heart in seconds.',
-    'Hi Haven Paws team, I am moved by Cleo (#C02) and want to offer her a loving, safe, special-needs friendly home!',
+    'Hi Adopet team, I am moved by Cleo (#C02) and want to offer her a loving, safe, special-needs friendly home!',
     true,
     false,
     'available'
@@ -538,7 +538,7 @@ INSERT INTO pets (
         'Adoption agreement acknowledging bonded pair lifelong care'
     ],
     'Oreo and Squeak are an inseparable pair of bonded guinea pigs surrendered due to a relocation. They wheek happily in stereo when the refrigerator door opens for fresh coriander and love curling up inside fleece tunnels together.',
-    'Hi Haven Paws team, I would love to adopt the bonded guinea pig pair Oreo & Squeak (#O01)! My indoor enclosure is ready.',
+    'Hi Adopet team, I would love to adopt the bonded guinea pig pair Oreo & Squeak (#O01)! My indoor enclosure is ready.',
     true,
     false,
     'available'

@@ -43,7 +43,7 @@ export const SAMPLE_APPLICATIONS: AdoptionApplicationRecord[] = [
     past_pet_experience: "Over 12 years raising rescue dogs in Bangalore. Experienced in crate routines and basic positive reinforcement.",
     family_agreement: true,
     hours_alone: "1-2 hours (hybrid work schedule, one parent home at all times)",
-    message: "We visited Haven Paws last weekend and Kaju cuddled right in Rohan's arms. We're looking for a warm companion to grow alongside our senior dog Milo.",
+    message: "We visited Adopet last weekend and Kaju cuddled right in Rohan's arms. We're looking for a warm companion to grow alongside our senior dog Milo.",
     status: "new",
     internal_notes: "Initial intake looks exceptional. Secure compound wall verified in conversation.",
     created_at: "2026-11-13T06:15:00.000Z",

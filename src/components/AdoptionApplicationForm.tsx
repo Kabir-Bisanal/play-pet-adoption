@@ -70,7 +70,7 @@ export default function AdoptionApplicationForm({
   const selectedPet = pets.find((p) => p.id === selectedSlug);
 
   if (state.success) {
-    const waText = `Hi Haven Paws team, I just submitted an online adoption application (#${state.referenceCode}) for ${state.petName || "a companion"}! My name is ${state.applicantName || "Adopter"}. Looking forward to our consultation!`;
+    const waText = `Hi Adopet team, I just submitted an online adoption application (#${state.referenceCode}) for ${state.petName || "a companion"}! My name is ${state.applicantName || "Adopter"}. Looking forward to our consultation!`;
     const waUrl = buildWhatsAppUrl(waText);
 
     return (
@@ -490,7 +490,7 @@ export default function AdoptionApplicationForm({
         <p className="form-submit-note">
           Prefer WhatsApp instead?{" "}
           <a
-            href={buildWhatsAppUrl("Hi Haven Paws team, I would like to inquire about adopting a companion.")}
+            href={buildWhatsAppUrl("Hi Adopet team, I would like to inquire about adopting a companion.")}
             target="_blank"
             rel="noopener noreferrer"
             className="form-wa-alt"

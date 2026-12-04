@@ -331,8 +331,8 @@ export default function AdoptCatalogClient({ initialPets }: AdoptCatalogClientPr
             <a
               href={buildWhatsAppUrl(
                 searchQuery.trim()
-                  ? `Hi Haven Paws team, I was searching for "${searchQuery.trim()}" on your adoption website but couldn't find a matching rescue. Are there any upcoming pets matching this?`
-                  : `Hi Haven Paws team, I'm looking to adopt a companion in the ${getActiveTabLabel()} category. Could you let me know about upcoming rescues?`
+                  ? `Hi Adopet team, I was searching for "${searchQuery.trim()}" on your adoption website but couldn't find a matching rescue. Are there any upcoming pets matching this?`
+                  : `Hi Adopet team, I'm looking to adopt a companion in the ${getActiveTabLabel()} category. Could you let me know about upcoming rescues?`
               )}
               target="_blank"
               rel="noopener noreferrer"

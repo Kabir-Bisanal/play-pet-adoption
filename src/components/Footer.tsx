@@ -11,9 +11,24 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <h4>🐾 {SITE_CONFIG.brandName}</h4>
+            <Link href="/" className="footer-logo" aria-label={`${SITE_CONFIG.brandName} home`}>
+              <span className="footer-logo-tile">
+                <img
+                  src={SITE_CONFIG.logoMark}
+                  alt=""
+                  width={64}
+                  height={38}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="footer-logo-text">
+                <span className="footer-logo-name">{SITE_CONFIG.brandName}</span>
+                <span className="footer-logo-tagline">{SITE_CONFIG.brandTagline}</span>
+              </span>
+            </Link>
             <p>
-              {SITE_CONFIG.brandTagline} — Connecting rescued dogs and cats with
+              Connecting rescued dogs and cats with
               compassionate forever families in North Bangalore and beyond.
             </p>
             <p style={{ fontSize: "0.85rem", color: "#D3E4DB" }}>

@@ -66,7 +66,7 @@ export const SAMPLE_PETS: PetProfile[] = [
     story:
       "Kaju is an affectionate, golden-fawn sweetheart who loves lap snuggles. He has a habit of poking his little tongue out when relaxed and gets along wonderfully with kids and other pets.",
     whatsappMessage:
-      "Hi Haven Paws team, I fell in love with Kaju (#D01, the golden puppy) on your adoption website! Can we schedule a visit to meet him?",
+      "Hi Adopet team, I fell in love with Kaju (#D01, the golden puppy) on your adoption website! Can we schedule a visit to meet him?",
     isSpecialNeeds: false,
     isSenior: false,
   },
@@ -104,7 +104,7 @@ export const SAMPLE_PETS: PetProfile[] = [
     story:
       "Daisy is the gentle observer of her litter. With her soulful eyes and calm demeanor, she is perfect for an apartment home or a first-time dog parent who wants a calm cuddle buddy.",
     whatsappMessage:
-      "Hi Haven Paws team, I'm interested in adopting Daisy (#D02, the cream puppy). Would love to know the adoption steps!",
+      "Hi Adopet team, I'm interested in adopting Daisy (#D02, the cream puppy). Would love to know the adoption steps!",
     isSpecialNeeds: false,
     isSenior: false,
   },
@@ -142,7 +142,7 @@ export const SAMPLE_PETS: PetProfile[] = [
     story:
       "Simba is a burst of puppy joy! He loves investigating the garden with his little mud-kissed nose, playing with toys, and greeting everyone with happy tail wags.",
     whatsappMessage:
-      "Hi Haven Paws team, I saw Simba (#D03, black puppy with tongue out) on your website. Is he still available for adoption?",
+      "Hi Adopet team, I saw Simba (#D03, black puppy with tongue out) on your website. Is he still available for adoption?",
     isSpecialNeeds: false,
     isSenior: false,
   },
@@ -180,7 +180,7 @@ export const SAMPLE_PETS: PetProfile[] = [
     story:
       "Shadow carries himself with high confidence and curiosity. With his curved tail and tiny white chest badge, he's eager to explore and learn new puppy tricks.",
     whatsappMessage:
-      "Hi Haven Paws team, I'd love to know more about Shadow (#D04, black puppy with curved tail). Can we speak on a call?",
+      "Hi Adopet team, I'd love to know more about Shadow (#D04, black puppy with curved tail). Can we speak on a call?",
     isSpecialNeeds: false,
     isSenior: false,
   },
@@ -218,7 +218,7 @@ export const SAMPLE_PETS: PetProfile[] = [
     story:
       "Milo has stunning tri-color markings and a special white paintbrush tip on his tail! He is inquisitive, highly responsive to people, and loves playing with soft chew toys.",
     whatsappMessage:
-      "Hi Haven Paws team, I fell in love with Milo (#D05, the tri-color puppy with the white tail tip)! Is he open for adoption?",
+      "Hi Adopet team, I fell in love with Milo (#D05, the tri-color puppy with the white tail tip)! Is he open for adoption?",
     isSpecialNeeds: false,
     isSenior: false,
   },
@@ -256,7 +256,7 @@ export const SAMPLE_PETS: PetProfile[] = [
     story:
       "Amber is a gentle ginger tabby kitten who loves snuggles and chin rubs. She is 100% litter trained, comfortable around people, and loves watching the clouds from the window.",
     whatsappMessage:
-      "Hi Haven Paws team, I saw Amber (#C01, the 4-5 month ginger kitten in Devanahalli) on your adoption website. I would love to adopt her!",
+      "Hi Adopet team, I saw Amber (#C01, the 4-5 month ginger kitten in Devanahalli) on your adoption website. I would love to adopt her!",
     isSpecialNeeds: false,
     isSenior: false,
   },
@@ -295,7 +295,7 @@ export const SAMPLE_PETS: PetProfile[] = [
     story:
       "Rocky is a gentle 8-year-old soul who has mastered the art of being a loyal best friend. He is completely house-trained, walks politely on a leash without pulling, and loves nothing more than resting his chin on your knee while you work.",
     whatsappMessage:
-      "Hi Haven Paws team, I am interested in offering a loving retirement home to Rocky (#D06, the senior Indie dog). Could we arrange a visit?",
+      "Hi Adopet team, I am interested in offering a loving retirement home to Rocky (#D06, the senior Indie dog). Could we arrange a visit?",
     isSpecialNeeds: false,
     isSenior: true,
   },
@@ -334,7 +334,7 @@ export const SAMPLE_PETS: PetProfile[] = [
     story:
       "Cleo is a three-legged wonder who proves that love has no limits. After a successful recovery from an old injury, she dashes around with joy, climbs onto the sofa for cuddles, and purrs like a tiny motorboat whenever you enter the room.",
     whatsappMessage:
-      "Hi Haven Paws team, I would love to adopt Cleo (#C02, the tripod special-needs calico cat). How can we take this forward?",
+      "Hi Adopet team, I would love to adopt Cleo (#C02, the tripod special-needs calico cat). How can we take this forward?",
     isSpecialNeeds: true,
     isSenior: false,
   },
@@ -372,7 +372,7 @@ export const SAMPLE_PETS: PetProfile[] = [
     story:
       "Oreo is an inquisitive, gentle rabbit rescued from an overcrowded yard. She has learned to love head scratches, does happy little binkies during morning exercise time, and is reliably litter box trained.",
     whatsappMessage:
-      "Hi Haven Paws team, I saw Oreo (#O01, the rescued bunny) on your adoption website. We have a rabbit-safe home and would love to meet her!",
+      "Hi Adopet team, I saw Oreo (#O01, the rescued bunny) on your adoption website. We have a rabbit-safe home and would love to meet her!",
     isSpecialNeeds: false,
     isSenior: false,
   },
